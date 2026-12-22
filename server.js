@@ -18,6 +18,7 @@ const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 const DB_PATH = path.join(DATA_DIR, "coopbridge.db");
 const PORT = Number(process.env.PORT || 4173);
 const IS_PROD = process.env.NODE_ENV === "production";
+const ENABLE_DEMO = process.env.ENABLE_DEMO_ACCOUNTS === "true" || (!IS_PROD && process.env.ENABLE_DEMO_ACCOUNTS !== "false");
 const HOST = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
 const SESSION_COOKIE = "cb_session";
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -259,6 +260,7 @@ function computeMatch(target, candidate) {
 }
 
 function seedIfEmpty() {
+  if (!ENABLE_DEMO) return;
   const countRow = db.prepare("SELECT COUNT(*) AS count FROM users").get();
   if (countRow.count > 0) return;
 
@@ -634,7 +636,7 @@ async function handleApi(req, res, url) {
       .prepare("SELECT area FROM student_profiles UNION SELECT area FROM roles")
       .all();
     const mergedAreas = [...new Set([...AREAS, ...customRows.map((r) => r.area).filter(Boolean)])];
-    return sendJson(res, 200, { areas: mergedAreas, terms: TERMS, modes: MODES });
+    return sendJson(res, 200, { areas: mergedAreas, terms: TERMS, modes: MODES, demoEnabled: ENABLE_DEMO });
   }
 
   // Register

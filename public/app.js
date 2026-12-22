@@ -17,6 +17,7 @@ const state = {
     ],
     terms: ["Year 2 · Sem 3", "Year 2 · Sem 4", "Year 3", "Year 4"],
     modes: ["Hybrid", "Remote", "On-site"],
+    demoEnabled: false,
   },
   user: null,
   profile: null,
@@ -660,39 +661,41 @@ function renderAuth() {
           )
         : null,
       isForgot ? forgotForm : form,
-      el(
-        "div",
-        { class: "demo-box" },
-        el("span", { class: "demo-label" }, "Quick demo sign-in (try both sides)"),
-        el(
-          "div",
-          { class: "demo-grid" },
-          el(
-            "button",
-            { class: "demo-btn", type: "button", onclick: () => demoLogin("maya@waterloo.demo", "Maya Patel (Student)") },
-            el("strong", {}, "Maya Patel"),
-            el("span", {}, "Student · Software Eng"),
-          ),
-          el(
-            "button",
-            { class: "demo-btn", type: "button", onclick: () => demoLogin("hiring@northstar.demo", "Northstar Cloud (Company)") },
-            el("strong", {}, "Northstar Cloud"),
-            el("span", {}, "Company · 2 Open Roles"),
-          ),
-          el(
-            "button",
-            { class: "demo-btn", type: "button", onclick: () => demoLogin("devon@gatech.demo", "Devon Brooks (Student)") },
-            el("strong", {}, "Devon Brooks"),
-            el("span", {}, "Student · Data & AI"),
-          ),
-          el(
-            "button",
-            { class: "demo-btn", type: "button", onclick: () => demoLogin("talent@veridian.demo", "Veridian Health AI (Company)") },
-            el("strong", {}, "Veridian Health AI"),
-            el("span", {}, "Company · ML & Data"),
-          ),
-        ),
-      ),
+      state.meta.demoEnabled
+        ? el(
+            "div",
+            { class: "demo-box" },
+            el("span", { class: "demo-label" }, "Quick demo sign-in (try both sides)"),
+            el(
+              "div",
+              { class: "demo-grid" },
+              el(
+                "button",
+                { class: "demo-btn", type: "button", onclick: () => demoLogin("maya@waterloo.demo", "Maya Patel (Student)") },
+                el("strong", {}, "Maya Patel"),
+                el("span", {}, "Student · Software Eng"),
+              ),
+              el(
+                "button",
+                { class: "demo-btn", type: "button", onclick: () => demoLogin("hiring@northstar.demo", "Northstar Cloud (Company)") },
+                el("strong", {}, "Northstar Cloud"),
+                el("span", {}, "Company · 2 Open Roles"),
+              ),
+              el(
+                "button",
+                { class: "demo-btn", type: "button", onclick: () => demoLogin("devon@gatech.demo", "Devon Brooks (Student)") },
+                el("strong", {}, "Devon Brooks"),
+                el("span", {}, "Student · Data & AI"),
+              ),
+              el(
+                "button",
+                { class: "demo-btn", type: "button", onclick: () => demoLogin("talent@veridian.demo", "Veridian Health AI (Company)") },
+                el("strong", {}, "Veridian Health AI"),
+                el("span", {}, "Company · ML & Data"),
+              ),
+            ),
+          )
+        : null,
     ),
     el(
       "section",
