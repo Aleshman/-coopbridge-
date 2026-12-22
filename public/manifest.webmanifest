@@ -1,0 +1,19 @@
+{
+  "name": "Co-opBridge",
+  "short_name": "Co-opBridge",
+  "description": "Two-sided co-op matching connecting students and Canada-eligible companies by specialty, term, and skills.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
