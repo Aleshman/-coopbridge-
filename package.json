@@ -1,0 +1,12 @@
+{
+  "name": "coopbridge",
+  "version": "1.0.0",
+  "description": "Two-sided co-op matching platform for college students and recruiting companies",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

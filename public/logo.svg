@@ -1,0 +1,11 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Co-opBridge logo">
+  <defs>
+    <linearGradient id="cb-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="url(#cb-bg)" stroke="rgba(255,255,255,0.14)"/>
+  <path d="M14 45C14 33 22 25 32 25C42 25 50 33 50 45" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 13L35.2 21.8L44 25L35.2 28.2L32 37L28.8 28.2L20 25L28.8 21.8L32 13Z" fill="#ef4444"/>
+</svg>
